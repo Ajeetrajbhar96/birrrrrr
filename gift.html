@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Gift!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gift-container {
+            text-align: center;
+            animation: scaleIn 1s ease-out;
+        }
+
+        .big-chocolate {
+            font-size: 15rem;
+            /* Massive size */
+            display: block;
+            animation: bounce 2s infinite, rotate 3s ease-in-out infinite alternate;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .big-chocolate:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(-10deg);
+            }
+
+            to {
+                transform: rotate(10deg);
+            }
+        }
+
+        .back-btn {
+            margin-top: 2rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="gift-container">
+        <h1 class="title">A Sweet SURPRISE!</h1>
+        <div class="big-chocolate" onclick="specialCelebration()">🍫</div>
+        <p class="message">Lots of sweetness for you!</p>
+        <a href="index.html" class="back-btn"><button>Go Back</button></a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // Auto fire confetti
+        window.onload = function () {
+            const duration = 3000;
+            const animationEnd = Date.now() + duration;
+            const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            const randomInRange = (min, max) => Math.random() * (max - min) + min;
+
+            const interval = setInterval(function () {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                const particleCount = 50 * (timeLeft / duration);
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
+                confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
+            }, 250);
+        };
+
+        function specialCelebration() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+    </script>
+</body>
+
+</html>
